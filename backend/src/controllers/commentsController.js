@@ -1,6 +1,6 @@
 const comments = require('../data/comments');
-const posts = require('../data/posts'); // Wilfred's file: import only, never edit
-
+const store = require('../data/store');
+const posts = store.posts;
 const findPost = (id) => posts.find((p) => p.id === Number(id));
 
 exports.getComments = (req, res) => {

@@ -1,5 +1,7 @@
 const express = require("express");
 const logger = require("./middleware/logger");
+const requestTime = require("./middleware/requestTime");
+const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 const routes = require("./routes");
 
@@ -7,13 +9,17 @@ const app = express();
 
 // Middleware
 app.use(express.json());
+app.use(requestTime);
 app.use(logger);
 
 // Routes
 app.use("/api", routes);
-// Day 1: Hello Server
+
 app.get("/", (req, res) => {
-  res.send("Welcome to CommunityHub!");
+  res.json({
+    message: "Welcome to CommunityHub API",
+    status: "running",
+  });
 });
 
 app.get("/about", (req, res) => {
@@ -26,7 +32,10 @@ app.get("/api/time", (req, res) => {
   });
 });
 
-// Error handler (last)
+// 404 handler
+app.use(notFound);
+
+// Error handler (must be last)
 app.use(errorHandler);
 
 module.exports = app;
