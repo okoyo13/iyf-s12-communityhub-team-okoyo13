@@ -137,3 +137,51 @@ CommunityHub React integration, post creation form, post state management, reusa
   - Added input validation and appropriate HTTP status codes.
   - Tested API endpoints and verified CRUD operations.
 - **Daily challenge:** Day 3 — Posts filtering, search, pagination and sorting.
+
+**Taura James - Week 10 Individual Contribution Record**
+- **GitHub:** taurajames
+
+**Branches**
+- `feature/middleware-validation`
+- `feature/request-time-middleware`
+- `feature/validation-error-handling`
+- `feature/nodejs-exercises`
+- `taurajames/fix-users-api-duplicates`
+
+**Pull Requests Opened**
+- [PR #53 - Request logger middleware](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/53) (merged)
+- [PR #54 - Request time middleware](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/54) (merged)
+- [PR #56 - Validation and error handling middleware](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/56) (merged)
+- [PR #57 - Node.js hello exercise](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/57) (merged)
+- [PR #59 - Node.js modules exercise](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/59) (merged)
+- [PR #60 - Node.js sample text file](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/60) (merged)
+- [PR #61 - Node.js file output example](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/61) (merged)
+- [PR #62 - Fix duplicate Users API implementations](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/62) (merged)
+
+**Pull Request Reviewed**
+- [PR #55 - Add users comments API and backend configuration](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/55) (reviewed and approved)
+
+**Contributions**
+- Implemented request logger middleware to record HTTP methods, request URLs, timestamps, response status codes and response times.
+- Implemented request-time middleware to attach ISO-formatted timestamps to incoming requests.
+- Added post and user validation middleware.
+- Added 404 handling, consistent error responses, custom API errors and asynchronous error-handling utilities.
+- Completed Node.js fundamentals exercises using built-in process properties.
+- Practised file handling with the Node.js `fs` and `path` modules, including synchronous and asynchronous file operations.
+- Created sample and output text files for the Node.js exercises.
+- Corrected duplicate Users API controller and route implementations while preserving the existing endpoints and validation.
+
+**Problem Encountered**
+- Encountered a backend startup error: `SyntaxError: Identifier 'express' has already been declared`.
+- Separately, identified duplicate Users API controller and route implementations while testing the backend.
+- Corrected the duplicate Users API implementations in PR #62, which was reviewed and merged.
+
+**Daily Challenge**
+- Completed Day 4: Logger middleware with response-time measurement (PR #53).
+
+**Testing**
+- Tested request logging and request-time middleware.
+- Tested valid and invalid post and user data.
+- Tested 404 responses, custom API errors and asynchronous error forwarding.
+- Executed the Node.js exercises and checked the generated output file.
+- Tested Users API endpoints, including successful requests, validation errors and nonexistent user responses.
