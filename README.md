@@ -205,3 +205,7 @@ The Lighthouse audit was repeated on 20 November 2026 after accessibility improv
 - Browser localStorage.
 - Debouncing and effect cleanup.
 - Git collaboration, branches and pull requests.
+
+## Task 21.5 — SQL vs NoSQL
+
+I would choose SQL when an application has related data that needs to be connected using relationships and JOIN queries. SQL is also useful when data rules must be enforced by the database itself, such as preventing posts without titles using NOT NULL and automatically setting default values.
