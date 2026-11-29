@@ -117,6 +117,16 @@ CommunityHub React integration, post creation form, post state management, reusa
 - **Branch:** `feature/backend-setup`
 - **Commits:** Node.js fundamentals, asynchronous file operations, Express server and API routes, modular backend structure, environment configuration, Day 1 Hello Server routes, and post validation.
 
+
+**Pull Requests Opened**
+- [PR #50 — chore: initialize backend project](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/50) (approved and merged)
+- [PR #51 — Node fundamentals and Express server setup](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/51) (approved and merged)
+
+**Pull Requests Reviewed and Approved**
+- [PR #52 — Posts API CRUD, search, filtering and pagination](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/52)
+- [PR #53 — Request logger middleware](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/53)
+- [PR #54 — Request time middleware](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/54)
+- [PR #56 — Validation and error handling middleware](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/56)
 ## Wilfred Mutuma — Week 10 Individual Contribution Record
 
 - **GitHub:** Wilfred-Mutuma
