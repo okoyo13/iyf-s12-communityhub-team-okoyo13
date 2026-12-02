@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const postSchema = new mongoose.Schema(
@@ -10,20 +9,17 @@ const postSchema = new mongoose.Schema(
       minlength: 1,
       maxlength: 150,
     },
-
     content: {
       type: String,
       required: [true, "Content is required"],
       trim: true,
       minlength: 1,
     },
-
     author: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
-
     likes: {
       type: Number,
       default: 0,
@@ -34,5 +30,7 @@ const postSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+postSchema.index({ title: "text", content: "text" });
 
 module.exports = mongoose.model("Post", postSchema);
