@@ -1,7 +1,8 @@
 const express = require("express");
 const router = express.Router();
+
 const commentsRoutes = require("./comments");
-router.use("/:postId/comments", commentsRoutes);
+const { protect } = require("../middleware/auth");
 
 const {
   getAllPosts,
@@ -12,22 +13,17 @@ const {
   likePost,
 } = require("../controllers/postsController");
 
-// GET all posts
+// Public routes
 router.get("/", getAllPosts);
-
-// GET one post by ID
 router.get("/:id", getPostById);
 
-// CREATE a post
-router.post("/", createPost);
+// Protected routes
+router.post("/", protect, createPost);
+router.put("/:id", protect, updatePost);
+router.delete("/:id", protect, deletePost);
+router.patch("/:id/like", protect, likePost);
 
-// UPDATE a post
-router.put("/:id", updatePost);
-
-// DELETE a post
-router.delete("/:id", deletePost);
-
-// LIKE a post
-router.patch("/:id/like", likePost);
+// Comments for a specific post
+router.use("/:postId/comments", commentsRoutes);
 
 module.exports = router;
