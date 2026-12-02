@@ -1,23 +1,73 @@
-
-const users = require("../data/users");
 const User = require("../models/user");
 const Post = require("../models/post");
 const mongoose = require("mongoose");
-// GET logged-in user's profile
-exports.getMyProfile = async (req, res) => {
+
+// GET all users
+exports.getUsers = async (req, res) => {
   try {
-    const user = req.user;
+    const users = await User.find().select("-password");
 
     res.status(200).json({
       success: true,
-      data: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        createdAt: user.createdAt,
-        updatedAt: user.updatedAt,
-      },
+      count: users.length,
+      data: users,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Could not retrieve users",
+    });
+  }
+};
+
+// GET one user by ID
+exports.getUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid user ID",
+      });
+    }
+
+    const user = await User.findById(id).select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Could not retrieve user",
+    });
+  }
+};
+
+// GET logged-in user's profile
+exports.getMyProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: user,
     });
   } catch (error) {
     res.status(500).json({
@@ -26,11 +76,11 @@ exports.getMyProfile = async (req, res) => {
     });
   }
 };
+
 // UPDATE logged-in user's profile
 exports.updateMyProfile = async (req, res) => {
   try {
     const { name, email } = req.body;
-
     const user = await User.findById(req.user._id);
 
     if (!user) {
@@ -47,7 +97,6 @@ exports.updateMyProfile = async (req, res) => {
           message: "Name cannot be empty",
         });
       }
-
       user.name = name.trim();
     }
 
@@ -58,7 +107,6 @@ exports.updateMyProfile = async (req, res) => {
           message: "Valid email is required",
         });
       }
-
       user.email = email.trim().toLowerCase();
     }
 
@@ -70,21 +118,18 @@ exports.updateMyProfile = async (req, res) => {
       data: {
         id: user._id,
         name: user.name,
+        username: user.username,
         email: user.email,
         role: user.role,
       },
     });
   } catch (error) {
-    if (error.code === 11000) {
-      return res.status(400).json({
-        success: false,
-        message: "Email already exists",
-      });
-    }
-
-    res.status(400).json({
+    res.status(error.code === 11000 ? 400 : 500).json({
       success: false,
-      message: "Could not update profile",
+      message:
+        error.code === 11000
+          ? "Email already exists"
+          : "Could not update profile",
     });
   }
 };
@@ -125,90 +170,4 @@ exports.getUserPosts = async (req, res) => {
       message: "Could not retrieve user posts",
     });
   }
-};
-const emailOk = (email) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-const users = require("../data/users");
-
-const emailOk = (email) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-// Get all users
-exports.getUsers = (req, res) => {
-  res.status(200).json(users);
-};
-
-// Get one user by ID
-exports.getUser = (req, res) => {
-  const user = users.find(
-    (u) => u.id === Number(req.params.id)
-  );
-  const user = users.find((u) => u.id === Number(req.params.id));
-
-  if (!user) {
-    return res.status(404).json({
-      success: false,
-      message: "User not found",
-    });
-  }
-
-  res.status(200).json(user);
-};
-
-// Create a new user
-exports.createUser = (req, res) => {
-  const { name, email } = req.body || {};
-
-  if (!name || !name.trim()) {
-    return res.status(400).json({
-      success: false,
-      message: "Name is required",
-    });
-  }
-
-  if (!email || !emailOk(email)) {
-    return res.status(400).json({
-      success: false,
-      message: "Valid email is required",
-    });
-  }
-
-  if (users.some(
-    (u) => u.email.toLowerCase() === email.toLowerCase()
-  )) {
-    return res.status(400).json({
-      success: false,
-      message: "Email already exists",
-    });
-  }
-
-  }
-
-  if (!email || !emailOk(email)) {
-    return res.status(400).json({
-      success: false,
-      message: "Valid email is required",
-    });
-  }
-
-  if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
-    return res.status(400).json({
-      success: false,
-      message: "Email already exists",
-    });
-  }
-
-  const user = {
-    id: users.length
-      ? Math.max(...users.map((u) => u.id)) + 1
-      : 1,
-    name: name.trim(),
-    email: email.trim(),
-    createdAt: new Date().toISOString(),
-  };
-
-  users.push(user);
-
-  res.status(201).json(user);
 };
