@@ -2,6 +2,10 @@
 const mongoose = require("mongoose");
 const Comment = require("../models/comment");
 const Post = require("../models/post");
+const comments = require('../data/comments');
+const store = require('../data/store');
+const posts = store.posts;
+const findPost = (id) => posts.find((p) => p.id === Number(id));
 
 // GET comments for a post
 exports.getComments = async (req, res) => {
