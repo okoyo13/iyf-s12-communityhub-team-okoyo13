@@ -137,3 +137,13 @@ CommunityHub React integration, post creation form, post state management, reusa
   - Added input validation and appropriate HTTP status codes.
   - Tested API endpoints and verified CRUD operations.
 - **Daily challenge:** Day 3 — Posts filtering, search, pagination and sorting.
+
+### Week 11: jamesmwangi96ismyhandle-source (James Mwangi)
+
+- **Branch:** `feature/week-11-sql-exercise`
+- **Contribution:** MongoDB Atlas integration, Mongoose user model, password hashing with bcrypt, user registration and login, JWT authentication, and authentication middleware.
+- **Authentication middleware:** Implemented `protect`, `optionalAuth`, and `restrictTo` for authenticated and role-based access.
+- **Testing:** Tested registration, login, JWT-protected routes, and authorization responses.
+- **SQL exercises:** Completed SQLite table creation, inserts, constraints, default values, filtering, sorting, grouping, and JOIN queries.
+- **Documentation:** Added the Week 11 SQL vs NoSQL explanation to the README.
+- **PR:** Complete Week 11 MongoDB backend authentication (awaiting teammate review).
