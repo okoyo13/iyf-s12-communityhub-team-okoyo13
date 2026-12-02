@@ -1,21 +1,17 @@
-
 const mongoose = require("mongoose");
 
 const postSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: [true, "Title is required"],
+      required: true,
       trim: true,
-      minlength: 1,
-      maxlength: 150,
     },
 
     content: {
       type: String,
-      required: [true, "Content is required"],
+      required: true,
       trim: true,
-      minlength: 1,
     },
 
     author: {
@@ -34,5 +30,8 @@ const postSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+// Allow text searches on post titles and content
+postSchema.index({ title: "text", content: "text" });
 
 module.exports = mongoose.model("Post", postSchema);

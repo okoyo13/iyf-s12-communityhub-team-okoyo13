@@ -1,6 +1,8 @@
 const commentsRoutes = require("./comments");
 const express = require("express");
 const router = express.Router();
+const commentsRoutes = require("./comments");
+router.use("/:postId/comments", commentsRoutes);
 
 const { protect } = require("../middleware/auth");
 
