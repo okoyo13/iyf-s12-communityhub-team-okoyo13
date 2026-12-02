@@ -1,154 +1,189 @@
-const store = require("../data/store");
+
+const Post = require("../models/post");
 
 // GET all posts
 // Supports author filtering, search, sorting, and pagination
-const getAllPosts = (req, res) => {
-  let posts = [...store.posts];
+const getAllPosts = async (req, res) => {
+  try {
+    const filter = {};
 
-  // Filter by author
-  if (req.query.author) {
-    posts = posts.filter((post) =>
-      post.author.toLowerCase().includes(req.query.author.toLowerCase()),
-    );
-  }
+    if (req.query.author) {
+      filter.author = req.query.author;
+    }
 
-  // Search title and content
-  if (req.query.search) {
-    const searchTerm = req.query.search.toLowerCase();
+    if (req.query.search) {
+      const searchTerm = req.query.search;
+      filter.$or = [
+        { title: { $regex: searchTerm, $options: "i" } },
+        { content: { $regex: searchTerm, $options: "i" } },
+      ];
+    }
 
-    posts = posts.filter(
-      (post) =>
-        post.title.toLowerCase().includes(searchTerm) ||
-        post.content.toLowerCase().includes(searchTerm),
-    );
-  }
+    let query = Post.find(filter).populate("author", "name email");
 
-  // Sort posts
-  if (req.query.sort === "popular") {
-    posts.sort((a, b) => b.likes - a.likes);
-  } else if (req.query.sort === "newest") {
-    posts.sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
-    );
-  }
+    if (req.query.sort === "popular") {
+      query = query.sort({ likes: -1 });
+    } else {
+      query = query.sort({ createdAt: -1 });
+    }
 
-  // Pagination
-  if (req.query.page || req.query.limit) {
-    const page = Math.max(1, parseInt(req.query.page) || 1);
-    const limit = Math.max(1, parseInt(req.query.limit) || 10);
+    if (req.query.page || req.query.limit) {
+      const page = Math.max(1, parseInt(req.query.page) || 1);
+      const limit = Math.max(1, parseInt(req.query.limit) || 10);
+      const totalPosts = await Post.countDocuments(filter);
 
-    const totalPosts = posts.length;
-    const totalPages = Math.ceil(totalPosts / limit);
-    const startIndex = (page - 1) * limit;
+      const posts = await query
+        .skip((page - 1) * limit)
+        .limit(limit);
 
-    const paginatedPosts = posts.slice(startIndex, startIndex + limit);
+      return res.status(200).json({
+        data: posts,
+        pagination: {
+          totalPosts,
+          currentPage: page,
+          totalPages: Math.ceil(totalPosts / limit),
+          limit,
+        },
+      });
+    }
 
-    return res.status(200).json({
-      data: paginatedPosts,
-      pagination: {
-        totalPosts,
-        currentPage: page,
-        totalPages,
-        limit,
-      },
+    const posts = await query;
+    res.status(200).json(posts);
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve posts.",
     });
   }
-
-  res.status(200).json(posts);
 };
 
-// GET a single post by ID
-const getPostById = (req, res) => {
-  const postId = Number(req.params.id);
+// GET one post by ID
+const getPostById = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id).populate(
+      "author",
+      "name email",
+    );
 
-  const post = store.posts.find((post) => post.id === postId);
+    if (!post) {
+      return res.status(404).json({ message: "Post not found." });
+    }
 
-  if (!post) {
-    return res.status(404).json({ error: "Post not found" });
+    res.status(200).json(post);
+  } catch (error) {
+    res.status(400).json({ message: "Invalid post ID." });
   }
-
-  res.status(200).json(post);
 };
 
 // CREATE a post
-const createPost = (req, res) => {
-  const { title, content, author } = req.body;
+const createPost = async (req, res) => {console.log("MONGODB CREATE POST CONTROLLER REACHED");
+  try {
+    const { title, content } = req.body;
 
-  if (!title || !content || !author) {
-    return res.status(400).json({
-      error: "Title, content, and author are required",
+    const post = await Post.create({
+      title,
+      content,
+      author: req.user._id,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Post created successfully.",
+      data: post,
+    });
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: error.message,
     });
   }
-
-  const newPost = {
-    id: store.nextId++,
-    title,
-    content,
-    author,
-    likes: 0,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
-
-  store.posts.push(newPost);
-
-  res.status(201).json(newPost);
 };
 
 // UPDATE a post
-const updatePost = (req, res) => {
-  const postId = Number(req.params.id);
+const updatePost = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id);
 
-  const post = store.posts.find((post) => post.id === postId);
+    if (!post) {
+      return res.status(404).json({ message: "Post not found." });
+    }
 
-  if (!post) {
-    return res.status(404).json({ error: "Post not found" });
+    const isOwner = post.author.toString() === req.user._id.toString();
+    const isAdmin = req.user.role === "admin";
+
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({
+        message: "You are not allowed to update this post.",
+      });
+    }
+
+    const { title, content } = req.body;
+
+    if (title !== undefined) post.title = title;
+    if (content !== undefined) post.content = content;
+
+    await post.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Post updated successfully.",
+      data: post,
+    });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
   }
-
-  const { title, content, author } = req.body;
-
-  if (title !== undefined) post.title = title;
-  if (content !== undefined) post.content = content;
-  if (author !== undefined) post.author = author;
-
-  post.updatedAt = new Date().toISOString();
-
-  res.status(200).json(post);
 };
 
 // DELETE a post
-const deletePost = (req, res) => {
-  const postId = Number(req.params.id);
+const deletePost = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id);
 
-  const postIndex = store.posts.findIndex((post) => post.id === postId);
+    if (!post) {
+      return res.status(404).json({ message: "Post not found." });
+    }
 
-  if (postIndex === -1) {
-    return res.status(404).json({ error: "Post not found" });
+    const isOwner = post.author.toString() === req.user._id.toString();
+    const isAdmin = req.user.role === "admin";
+
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({
+        message: "You are not allowed to delete this post.",
+      });
+    }
+
+    await post.deleteOne();
+
+    res.status(200).json({
+      success: true,
+      message: "Post deleted successfully.",
+    });
+  } catch (error) {
+    res.status(400).json({ message: "Invalid post ID." });
   }
-
-  store.posts.splice(postIndex, 1);
-
-  res.status(200).json({
-    message: "Post deleted successfully",
-  });
 };
 
 // LIKE a post
-const likePost = (req, res) => {
-  const postId = Number(req.params.id);
+const likePost = async (req, res) => {
+  try {
+    const post = await Post.findByIdAndUpdate(
+      req.params.id,
+      { $inc: { likes: 1 } },
+      { new: true, runValidators: true },
+    );
 
-  const post = store.posts.find((post) => post.id === postId);
+    if (!post) {
+      return res.status(404).json({ message: "Post not found." });
+    }
 
-  if (!post) {
-    return res.status(404).json({ error: "Post not found" });
+    res.status(200).json({
+      success: true,
+      message: "Post liked successfully.",
+      data: post,
+    });
+  } catch (error) {
+    res.status(400).json({ message: "Invalid post ID." });
   }
-
-  post.likes += 1;
-
-  res.status(200).json({
-    message: "Post liked successfully",
-    data: post,
-  });
 };
 
 module.exports = {
