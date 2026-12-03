@@ -1,9 +1,7 @@
-const commentsRoutes = require("./comments");
 const express = require("express");
 const router = express.Router();
-const commentsRoutes = require("./comments");
-router.use("/:postId/comments", commentsRoutes);
 
+const commentsRoutes = require("./comments");
 const { protect } = require("../middleware/auth");
 
 const {
@@ -23,9 +21,10 @@ router.get("/:id", getPostById);
 router.post("/", protect, createPost);
 router.put("/:id", protect, updatePost);
 router.delete("/:id", protect, deletePost);
-
-// Like a post (authentication required)
 router.patch("/:id/like", protect, likePost);
+
 // Comments for a specific post
 router.use("/:postId/comments", commentsRoutes);
+
+module.exports = router;
 module.exports = router;

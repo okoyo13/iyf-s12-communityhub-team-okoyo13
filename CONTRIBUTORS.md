@@ -195,3 +195,26 @@ CommunityHub React integration, post creation form, post state management, reusa
 - Tested 404 responses, custom API errors and asynchronous error forwarding.
 - Executed the Node.js exercises and checked the generated output file.
 - Tested Users API endpoints, including successful requests, validation errors and nonexistent user responses.
+
+## Rodricks Okoyo - Week 11 Individual Contribution Record
+
+- **GitHub:** okoyo13
+- **Branches:**
+  - `feature/week11-database-models-sql`
+  - `feature/week11-sqlite-exercises`
+  - `feature/day1-mongodb-test`
+
+**Contribution:**
+- Implemented the MongoDB Atlas connection and database test route for CommunityHub.
+- Created and updated the Mongoose Post model with schema validation, a User reference, likes validation, timestamps, and a text index for title and content searches.
+- Completed the SQLite fundamentals exercise, including users and posts tables, sample records, filtering, sorting, and JOIN queries.
+
+**Pull Requests Opened**
+- [PR #70 - feat: add Post model text index](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/70) (approved and merged)
+- [PR #72 - docs: add SQLite fundamentals exercise](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/72) (approved and merged)
+- [PR #75 - feat: connect MongoDB Atlas and add database test route](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/75) (approved and merged)
+
+**Pull Requests Reviewed, Approved and Merged**
+- [PR #68 - feat: add Mongoose dependency and Post model for week 11](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/68)
+- [PR #69 - Complete Week 11 MongoDB backend authentication](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/69)
+- [PR #74 - Add: user registration and login with JWT authentication](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/74)
