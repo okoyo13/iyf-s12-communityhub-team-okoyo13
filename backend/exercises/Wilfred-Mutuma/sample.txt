@@ -1,0 +1,3 @@
+Welcome to Wilfred's Week 10 Node.js exercise.
+I am learning built-in Node.js modules.
+This file demonstrates reading and writing files.
