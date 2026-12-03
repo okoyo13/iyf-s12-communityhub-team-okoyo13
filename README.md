@@ -170,3 +170,7 @@ This project provides practical experience with:
 - Organizing a React project.
 - Writing utility function tests.
 - Collaborating through Git and GitHub.
+
+## Task 21.5 — SQL vs NoSQL
+
+I would choose SQL over NoSQL when an application has structured, related data that requires clear relationships, such as users and their posts. SQL databases support JOIN queries and enforce data integrity through constraints such as `NOT NULL`, primary keys, and foreign keys. They are a good choice when consistency and reliable transactions are important.
