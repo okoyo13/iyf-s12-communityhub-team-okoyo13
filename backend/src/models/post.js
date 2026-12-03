@@ -31,6 +31,18 @@ const postSchema = new mongoose.Schema(
   },
 );
 
+// Text index for searching post titles and content
 postSchema.index({ title: "text", content: "text" });
+
+// Increment the post's like count and save it
+postSchema.methods.like = function () {
+  this.likes += 1;
+  return this.save();
+};
+
+// Find all posts written by a specific author
+postSchema.statics.findByAuthor = function (authorId) {
+  return this.find({ author: authorId });
+};
 
 module.exports = mongoose.model("Post", postSchema);
