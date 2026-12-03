@@ -1,3 +1,4 @@
+
 const express = require("express");
 const c = require("../controllers/usersController");
 const { protect } = require("../middleware/auth");
@@ -10,12 +11,8 @@ router.put("/me", protect, c.updateMyProfile);
 
 // Public user routes
 router.get("/", c.getUsers);
-router.get("/:id/posts", c.getUserPosts);
-
-const router = express.Router();
-
-router.get("/", c.getUsers);
-router.get("/:id", c.getUser);
 router.post("/", c.createUser);
+router.get("/:id/posts", c.getUserPosts);
+router.get("/:id", c.getUser);
 
 module.exports = router;

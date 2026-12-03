@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const postSchema = new mongoose.Schema(
@@ -34,5 +33,8 @@ const postSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+// Allow text searches on post titles and content
+postSchema.index({ title: "text", content: "text" });
 
 module.exports = mongoose.model("Post", postSchema);
