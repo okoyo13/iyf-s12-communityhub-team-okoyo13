@@ -171,6 +171,11 @@ This project provides practical experience with:
 - Writing utility function tests.
 - Collaborating through Git and GitHub.
 
+docs/update-communityhub-readme
+## Task 21.5 — SQL vs NoSQL
+
+I would choose SQL over NoSQL when an application has structured, related data that requires clear relationships, such as users and their posts. SQL databases support JOIN queries and enforce data integrity through constraints such as `NOT NULL`, primary keys, and foreign keys. They are a good choice when consistency and reliable transactions are important.
+
 @"
 
 ## Lighthouse Accessibility Audit
@@ -209,3 +214,4 @@ The Lighthouse audit was repeated on 20 November 2026 after accessibility improv
 ## Task 21.5 — SQL vs NoSQL
 
 I would choose SQL when an application has related data that needs to be connected using relationships and JOIN queries. SQL is also useful when data rules must be enforced by the database itself, such as preventing posts without titles using NOT NULL and automatically setting default values.
+
