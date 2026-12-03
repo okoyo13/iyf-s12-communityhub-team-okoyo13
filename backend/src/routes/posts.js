@@ -27,3 +27,4 @@ router.patch("/:id/like", protect, likePost);
 router.use("/:postId/comments", commentsRoutes);
 
 module.exports = router;
+module.exports = router;
