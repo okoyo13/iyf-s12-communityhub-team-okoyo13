@@ -1,3 +1,4 @@
+
 const User = require("../models/user");
 const Post = require("../models/post");
 const mongoose = require("mongoose");
@@ -67,6 +68,15 @@ exports.getMyProfile = async (req, res) => {
 
     res.status(200).json({
       success: true,
+      data: {
+        id: user._id,
+        name: user.name,
+        username: user.username,
+        email: user.email,
+        role: user.role,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
+      },
       data: user,
     });
   } catch (error) {
@@ -91,7 +101,7 @@ exports.updateMyProfile = async (req, res) => {
     }
 
     if (name !== undefined) {
-      if (!name.trim()) {
+      if (typeof name !== "string" || !name.trim()) {
         return res.status(400).json({
           success: false,
           message: "Name cannot be empty",
@@ -101,7 +111,10 @@ exports.updateMyProfile = async (req, res) => {
     }
 
     if (email !== undefined) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (
+        typeof email !== "string" ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ) {
         return res.status(400).json({
           success: false,
           message: "Valid email is required",
@@ -134,6 +147,57 @@ exports.updateMyProfile = async (req, res) => {
   }
 };
 
+// GET all users
+exports.getUsers = async (req, res) => {
+  try {
+    const users = await User.find().select("-password");
+
+    res.status(200).json({
+      success: true,
+      count: users.length,
+      data: users,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Could not retrieve users",
+    });
+  }
+};
+
+// GET one user by ID
+exports.getUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid user ID",
+      });
+    }
+
+    const user = await User.findById(id).select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Could not retrieve user",
+    });
+  }
+};
+
 // GET posts belonging to a specific user
 exports.getUserPosts = async (req, res) => {
   try {
@@ -156,7 +220,7 @@ exports.getUserPosts = async (req, res) => {
     }
 
     const posts = await Post.find({ author: id })
-      .populate("author", "name email")
+      .populate("author", "name username email")
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -168,6 +232,76 @@ exports.getUserPosts = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Could not retrieve user posts",
+    });
+  }
+};
+
+// CREATE a user
+exports.createUser = async (req, res) => {
+  try {
+    const { name, username, email, password } = req.body || {};
+
+    if (!name || typeof name !== "string" || !name.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Name is required",
+      });
+    }
+
+    if (!username || typeof username !== "string" || !username.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Username is required",
+      });
+    }
+
+    if (
+      !email ||
+      typeof email !== "string" ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid email is required",
+      });
+    }
+
+    if (!password || typeof password !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "Password is required",
+      });
+    }
+
+    const user = await User.create({
+      name: name.trim(),
+      username: username.trim().toLowerCase(),
+      email: email.trim().toLowerCase(),
+      password,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "User created successfully",
+      data: {
+        id: user._id,
+        name: user.name,
+        username: user.username,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(400).json({
+        success: false,
+        message: "Username or email already exists",
+      });
+    }
+
+    res.status(400).json({
+      success: false,
+      message: error.message,
     });
   }
 };
