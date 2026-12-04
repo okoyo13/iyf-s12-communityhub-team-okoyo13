@@ -250,3 +250,41 @@ CommunityHub React integration, post creation form, post state management, reusa
 - Verified retrieval of posts belonging to a user.
 
 **Code Review:** Approved by `okoyo13`.
+
+## Rodricks Okoyo - Week 12 Individual Contribution Record
+
+- **GitHub:** okoyo13
+- **Branch:** `feature/week12-api-integration-cors-render`
+
+**Tasks Completed:**
+
+- **Task 23.1 - Connect React to Backend API**
+  - Created a shared API service in `frontend/src/services/api.js`.
+  - Integrated the Posts and Post Detail pages with the backend API.
+  - Added loading, error, and empty states for post fetching.
+  - Configured the frontend to read the API address from `VITE_API_URL`.
+
+- **Task 23.3 - Enable CORS**
+  - Configured backend CORS to support frontend requests.
+  - Allowed the required HTTP methods and Authorization headers.
+  - Verified local frontend requests and API preflight responses.
+
+- **Task 24.1 - Deploy Backend to Render**
+  - Deployed the CommunityHub backend to Render.
+  - Configured production environment variables.
+  - Connected the deployed backend to MongoDB Atlas.
+  - Verified the live `/api/health` and `/api/posts` endpoints.
+
+**Pull Request Opened:**
+
+- [PR #84 - Week 12: Connect Frontend to Backend API and Enable CORS](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/84) (approved and merged)
+
+**Deployment:**
+
+- Backend URL: https://iyf-s12-communityhub-team-okoyo13.onrender.com
+- Health check: Passed.
+- MongoDB connection: Connected successfully.
+
+**Pending Integration:**
+
+- Production `FRONTEND_URL` configuration and final frontend-to-backend verification, awaiting the Vercel deployment URL.
