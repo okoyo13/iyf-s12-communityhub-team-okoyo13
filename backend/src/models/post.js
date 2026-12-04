@@ -31,7 +31,6 @@ const postSchema = new mongoose.Schema(
   },
 );
 
-feature/week11-database-models-sql
 // Text index for searching post titles and content
 // Allow text searches on post titles and content
 
