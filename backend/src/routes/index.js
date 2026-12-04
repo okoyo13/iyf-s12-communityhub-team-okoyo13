@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const router = express.Router();
 const dbTestRoutes = require("./dbTest");
 
@@ -13,8 +14,19 @@ router.use("/auth", authRoutes);
 router.use("/posts", postsRoutes);
 router.use("/users", usersRoutes);
 router.use("/db-test", dbTestRoutes);
+
+// Health check route
 router.get("/health", (req, res) => {
-  res.json({ status: "OK" });
+  const dbConnected = mongoose.connection.readyState === 1;
+
+  const healthStatus = {
+    status: dbConnected ? "OK" : "DEGRADED",
+    backend: "running",
+    database: dbConnected ? "connected" : "disconnected",
+    timestamp: new Date().toISOString(),
+  };
+
+  res.status(dbConnected ? 200 : 503).json(healthStatus);
 });
 
 module.exports = router;
