@@ -1,32 +1,42 @@
-
-import "./PostDetail.css";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-
-import { useFetch } from "../exercises/Wilfred-Mutuma/hooks/useFetch";
+import { postsAPI } from "../services/api";
 import LoadingSpinner from "../exercises/Wilfred-Mutuma/components/shared/LoadingSpinner";
 import ErrorMessage from "../exercises/Wilfred-Mutuma/components/shared/ErrorMessage";
+import "./PostDetail.css";
 
 function PostDetail() {
   const { postId } = useParams();
 
-  const {
-    data: post,
-    loading,
-    error,
-    refetch,
-  } = useFetch(
-    `https://jsonplaceholder.typicode.com/posts/${postId}`
-  );
+  const [post, setPost] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const fetchPost = useCallback(async () => {
+    try {
+      const response = await postsAPI.getById(postId);
+      setPost(response);
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [postId]);
+
+  useEffect(() => {
+    fetchPost();
+  }, [fetchPost]);
 
   if (loading) {
     return <LoadingSpinner text="Loading post details..." />;
   }
 
   if (error) {
-    return <ErrorMessage message={error} onRetry={refetch} />;
+    return <ErrorMessage message={error} onRetry={fetchPost} />;
   }
 
-  if (!post || !post.id) {
+  if (!post || !post._id) {
     return (
       <section className="post-detail">
         <h1>Post Not Found</h1>
@@ -42,11 +52,11 @@ function PostDetail() {
 
       <h1>{post.title}</h1>
 
-      <p>{post.body}</p>
+      <p>{post.content}</p>
 
-      <small>Post ID: {post.id}</small>
+      <small>Post ID: {post._id}</small>
 
-      <p>User ID: {post.userId}</p>
+      <p>Author: {post.author?.name || "Unknown"}</p>
     </article>
   );
 }
