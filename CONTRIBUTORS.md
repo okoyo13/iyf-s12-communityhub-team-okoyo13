@@ -218,3 +218,35 @@ CommunityHub React integration, post creation form, post state management, reusa
 - [PR #68 - feat: add Mongoose dependency and Post model for week 11](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/68)
 - [PR #69 - Complete Week 11 MongoDB backend authentication](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/69)
 - [PR #74 - Add: user registration and login with JWT authentication](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/74)
+
+
+## Taura James - Week 11 Individual Contribution Record
+
+**Branch:** `feature/week11-comments-users-profiles`
+
+**Pull Request:** [#81 - Feature/week11 comments users profiles](https://github.com/okoyo13/iyf-s12-communityhub-team-okoyo13/pull/81)
+
+**Status:** Approved and merged on December 4, 2026.
+
+**Tasks Completed:**
+- **Task 21.4 - Posts and Comments Relationships**
+  - Created the Comment Mongoose model.
+  - Linked comments to posts using ObjectId references.
+  - Implemented the comments controller and routes.
+  - Implemented GET comments, POST comments, and DELETE comments endpoints.
+- **Task 22.1 - User Mongoose Model**
+  - Implemented username, email, password, and role fields.
+  - Added validation and unique username/email constraints.
+  - Implemented bcrypt password hashing and password comparison.
+- **Day 4 - User Profile**
+  - Implemented GET `/api/users/me`.
+  - Implemented PUT `/api/users/me`.
+  - Implemented GET `/api/users/:id/posts`.
+
+**Testing:**
+- Verified comment creation, retrieval, and deletion.
+- Verified authentication protection on comment routes.
+- Tested profile retrieval and profile updates.
+- Verified retrieval of posts belonging to a user.
+
+**Code Review:** Approved by `okoyo13`.
