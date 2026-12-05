@@ -13,7 +13,6 @@ router.use("/posts", postsRoutes);
 router.use("/users", usersRoutes);
 router.use("/db-test", dbTestRoutes);
 
- feature/week-12-wilfred-auth-polish
 // Health check
 // Health check route
 router.get("/health", (req, res) => {

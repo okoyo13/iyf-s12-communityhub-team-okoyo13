@@ -16,7 +16,7 @@ function Header() {
     <header className="header">
       <div className="header-brand">
         <NavLink to="/" className="brand-link">
-          <h1>CommunityConnect</h1>
+          <h1>COMMUNITYCONNECT</h1>
         </NavLink>
         <p>Together We Help. Together We Grow.</p>
       </div>
@@ -62,3 +62,6 @@ function Header() {
 }
 
 export default Header;
+
+
+import "../../styles/Header.css";

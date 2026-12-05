@@ -1,56 +1,108 @@
 .header {
-  background-color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: linear-gradient(135deg, #172554, #1e40af);
   color: #ffffff;
-  padding: 20px 24px;
-  text-align: center;
+  padding: 22px 32px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
 }
 
-.header-nav {
+.header-brand {
+  text-align: left;
+}
+
+.brand-link {
+  text-decoration: none;
+}
+
+.brand-link h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.header-brand p {
+  margin: 6px 0 0;
+  color: #bfdbfe;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.header nav {
   display: flex;
-  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 10px;
 }
 
-.header-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 16px;
+.header nav a {
+  padding: 10px 15px;
   color: #ffffff;
-  background-color: #334155;
-  text-decoration: none;
-  font-size: 16px;
+  border-radius: 8px;
   font-weight: 600;
-  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease;
 }
 
-.header-link:hover {
-  background-color: #475569;
+.header nav a:hover,
+.header nav a.active {
+  background: #2563eb;
 }
 
-.header-link:focus-visible {
-  outline: 3px solid #ffffff;
+.header nav a:focus-visible {
+  outline: 3px solid #93c5fd;
   outline-offset: 3px;
 }
 
-.header .button {
-  min-height: 44px;
+.user-menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-@media (max-width: 600px) {
+.header .button {
+  min-height: 42px;
+}
+
+@media (max-width: 768px) {
   .header {
-    padding: 16px;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 16px;
   }
 
-  .header-nav {
-    gap: 8px;
+  .header-brand {
+    text-align: center;
   }
 
-  .header-link {
-    flex: 1 1 40%;
+  .header nav {
+    justify-content: center;
+  }
+
+  .user-menu {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-link h1 {
+    font-size: 22px;
+  }
+
+  .header nav {
+    width: 100%;
+  }
+
+  .header nav a {
+    flex: 1;
+    text-align: center;
   }
 }
