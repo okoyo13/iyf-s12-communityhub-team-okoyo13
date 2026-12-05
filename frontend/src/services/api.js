@@ -2,7 +2,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 // Read the authentication token saved by AuthContext.
 function getAuthHeaders() {
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("communityhub_token");
 
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
@@ -111,3 +111,4 @@ export const commentsAPI = {
       method: "DELETE",
     }),
 };
+
