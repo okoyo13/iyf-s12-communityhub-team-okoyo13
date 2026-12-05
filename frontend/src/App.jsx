@@ -6,24 +6,62 @@ import About from "./pages/About";
 import Profile from "./pages/Profile";
 import Posts from "./pages/Posts";
 import PostDetail from "./pages/PostDetail";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
 import CreatePostPage from "./exercises/Wilfred-Mutuma/pages/CreatePostPage";
 import Week9Challenges from "./exercises/Wilfred-Mutuma/daily-challenges/Week9Challenges";
+
 import Layout from "./components/Layout/Layout";
+import ProtectedRoute from "./components/Auth/ProtectedRoute";
 
 function App() {
   return (
     <Routes>
+      {/* Home */}
       <Route path="/" element={<Home />} />
 
+      {/* Authentication pages */}
       <Route
-        path="/profile"
+        path="/login"
         element={
-          <Layout>
-            <Profile />
+          <Layout showSidebar={false}>
+            <Login />
           </Layout>
         }
       />
 
+      <Route
+        path="/register"
+        element={
+          <Layout showSidebar={false}>
+            <Register />
+          </Layout>
+        }
+      />
+
+      {/* Protected pages */}
+      <Route element={<ProtectedRoute />}>
+        <Route
+          path="/profile"
+          element={
+            <Layout>
+              <Profile />
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/create-post"
+          element={
+            <Layout>
+              <CreatePostPage />
+            </Layout>
+          }
+        />
+      </Route>
+
+      {/* Public community pages */}
       <Route
         path="/posts"
         element={
@@ -43,15 +81,6 @@ function App() {
       />
 
       <Route
-        path="/create-post"
-        element={
-          <Layout>
-            <CreatePostPage />
-          </Layout>
-        }
-      />
-
-      <Route
         path="/week-09-challenges"
         element={
           <Layout>
@@ -60,6 +89,7 @@ function App() {
         }
       />
 
+      {/* About */}
       <Route
         path="/about"
         element={
@@ -69,6 +99,7 @@ function App() {
         }
       />
 
+      {/* 404 page */}
       <Route
         path="*"
         element={
