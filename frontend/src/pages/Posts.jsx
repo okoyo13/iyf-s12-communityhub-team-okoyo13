@@ -1,6 +1,8 @@
+
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { postsAPI } from "../services/api";
+import CreatePost from "../components/Post/CreatePost";
 import "./Posts.css";
 
 function Posts() {
@@ -9,27 +11,41 @@ function Posts() {
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
 
-  useEffect(() => {
-    async function fetchPosts() {
-      try {
-        const response = await postsAPI.getAll();
-        setData(Array.isArray(response) ? response : response.data || []);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
+  async function fetchPosts() {
+    try {
+      setError("");
 
+      const response = await postsAPI.getAll();
+      setData(Array.isArray(response) ? response : response.data || []);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
     fetchPosts();
   }, []);
+
+  async function handleAddPost(postData) {
+    try {
+      setError("");
+
+      await postsAPI.create(postData);
+
+      await fetchPosts();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
 
   const filteredPosts = data.filter((post) => {
     const search = searchTerm.toLowerCase();
 
     return (
-      post.title.toLowerCase().includes(search) ||
-      post.content.toLowerCase().includes(search)
+      (post.title || "").toLowerCase().includes(search) ||
+      (post.content || "").toLowerCase().includes(search)
     );
   });
 
@@ -37,19 +53,9 @@ function Posts() {
     return (
       <main className="posts-page">
         <h1>Community Posts</h1>
+
         <p className="posts-message" role="status">
           Loading posts...
-        </p>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main className="posts-page">
-        <h1>Community Posts</h1>
-        <p className="posts-message" role="alert">
-          Unable to load posts: {error}
         </p>
       </main>
     );
@@ -62,6 +68,14 @@ function Posts() {
       <p className="posts-intro">
         Explore what members of the community are sharing.
       </p>
+
+      <CreatePost onAddPost={handleAddPost} />
+
+      {error && (
+        <p className="posts-message" role="alert">
+          {error}
+        </p>
+      )}
 
       <label htmlFor="post-search">Search posts</label>
 
@@ -92,6 +106,10 @@ function Posts() {
 
               <p className="api-post-meta">
                 Author: {post.author?.name || "Unknown"}
+              </p>
+
+              <p className="api-post-meta">
+                Likes: {post.likes ?? 0}
               </p>
             </article>
           ))
