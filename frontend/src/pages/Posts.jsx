@@ -1,19 +1,35 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import useFetch from "../hooks/useFetch";
+import { useEffect, useState } from "react";
+import { postsAPI } from "../services/api";
 import "./Posts.css";
-const POSTS_URL = "https://jsonplaceholder.typicode.com/posts";
 
 function Posts() {
-  const { data, loading, error } = useFetch(POSTS_URL);
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredPosts = (data || []).filter((post) => {
+  useEffect(() => {
+    async function fetchPosts() {
+      try {
+        const response = await postsAPI.getAll();
+        setData(Array.isArray(response) ? response : response.data || []);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchPosts();
+  }, []);
+
+  const filteredPosts = data.filter((post) => {
     const search = searchTerm.toLowerCase();
 
     return (
       post.title.toLowerCase().includes(search) ||
-      post.body.toLowerCase().includes(search)
+      post.content.toLowerCase().includes(search)
     );
   });
 
@@ -67,13 +83,16 @@ function Posts() {
           <p>No posts match your search.</p>
         ) : (
           filteredPosts.map((post) => (
-            <article className="api-post-card" key={post.id}>
+            <article className="api-post-card" key={post._id}>
               <h2>
-  <Link to={`/posts/${post.id}`}>{post.title}</Link>
-</h2>
-              <p>{post.body}</p>
-              <p className="api-post-meta">Post ID: {post.id}</p>
-              <p className="api-post-meta">Author ID: {post.userId}</p>
+                <Link to={`/posts/${post._id}`}>{post.title}</Link>
+              </h2>
+
+              <p>{post.content}</p>
+
+              <p className="api-post-meta">
+                Author: {post.author?.name || "Unknown"}
+              </p>
             </article>
           ))
         )}
