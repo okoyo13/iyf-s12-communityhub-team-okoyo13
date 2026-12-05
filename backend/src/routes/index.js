@@ -1,20 +1,20 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const router = express.Router();
-const dbTestRoutes = require("./dbTest");
 
+const dbTestRoutes = require("./dbTest");
 const postsRoutes = require("./posts");
 const usersRoutes = require("./users");
 const authRoutes = require("./auth");
 
-// Authentication routes
+// API routes
 router.use("/auth", authRoutes);
-
-// Other routes
 router.use("/posts", postsRoutes);
 router.use("/users", usersRoutes);
 router.use("/db-test", dbTestRoutes);
 
+ feature/week-12-wilfred-auth-polish
+// Health check
 // Health check route
 router.get("/health", (req, res) => {
   const dbConnected = mongoose.connection.readyState === 1;

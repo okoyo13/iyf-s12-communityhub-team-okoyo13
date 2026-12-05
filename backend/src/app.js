@@ -33,9 +33,10 @@ app.use(cors(corsOptions));
 app.use(requestTime);
 app.use(logger);
 
-// Routes
+// API routes
 app.use("/api", routes);
 
+// Root route
 app.get("/", (req, res) => {
   res.json({
     message: "Welcome to CommunityHub API",
@@ -43,10 +44,12 @@ app.get("/", (req, res) => {
   });
 });
 
+// About route
 app.get("/about", (req, res) => {
   res.send("CommunityHub API - A platform for connecting communities.");
 });
 
+// Time route
 app.get("/api/time", (req, res) => {
   res.json({
     currentTime: new Date().toISOString(),
