@@ -1,4 +1,3 @@
-
 # CommunityHub
 
 **The Branch Managers - IYF Season 12 React Project (Weeks 8–9)**
@@ -38,14 +37,14 @@ The project demonstrates React fundamentals and advanced concepts, including reu
 
 ## Application Routes
 
-| Route | Description |
-|---|---|
-| `/` | CommunityHub home page |
-| `/posts` | Community posts |
-| `/posts/:postId` | Individual post details |
-| `/create-post` | Create and save a community post |
+| Route                 | Description                      |
+| --------------------- | -------------------------------- |
+| `/`                   | CommunityHub home page           |
+| `/posts`              | Community posts                  |
+| `/posts/:postId`      | Individual post details          |
+| `/create-post`        | Create and save a community post |
 | `/week-09-challenges` | Week 9 React Advanced challenges |
-| `/about` | About CommunityHub |
+| `/about`              | About CommunityHub               |
 
 ## Technologies Used
 
@@ -145,9 +144,9 @@ npm run build
 
 The actual Lighthouse Accessibility scores after running the audit in Chrome DevTools.
 
-| Measurement | Accessibility Score |
-|---|---|
-| First Lighthouse audit | 100/100 |
+| Measurement            | Accessibility Score |
+| ---------------------- | ------------------- |
+| First Lighthouse audit | 100/100             |
 
 ## Team Members
 
@@ -171,12 +170,9 @@ This project provides practical experience with:
 - Writing utility function tests.
 - Collaborating through Git and GitHub.
 
-docs/update-communityhub-readme
 ## Task 21.5 — SQL vs NoSQL
 
 I would choose SQL over NoSQL when an application has structured, related data that requires clear relationships, such as users and their posts. SQL databases support JOIN queries and enforce data integrity through constraints such as `NOT NULL`, primary keys, and foreign keys. They are a good choice when consistency and reliable transactions are important.
-
-@"
 
 ## Lighthouse Accessibility Audit
 
@@ -184,20 +180,20 @@ I would choose SQL over NoSQL when an application has structured, related data t
 
 The initial Lighthouse audit was conducted on 19 November 2026 using Chrome Incognito mode with mobile emulation.
 
-| Category | Before |
-|---|---:|
-| Performance | 54 |
-| Accessibility | 84 |
-| Best Practices | 96 |
+| Category       | Before |
+| -------------- | -----: |
+| Performance    |     54 |
+| Accessibility  |     84 |
+| Best Practices |     96 |
 
 ### After Improvements
 
 The Lighthouse audit was repeated on 20 November 2026 after accessibility improvements.
 
-| Category | Before | After |
-|---|---:|---:|
-| Accessibility | 84 | 91 |
-"@ | Add-Content README.md
+| Category      |                Before | After |
+| ------------- | --------------------: | ----: |
+| Accessibility |                    84 |    91 |
+
 - React function components and reusable components.
 - Props and component composition.
 - React state and event handling.
@@ -215,3 +211,16 @@ The Lighthouse audit was repeated on 20 November 2026 after accessibility improv
 
 I would choose SQL when an application has related data that needs to be connected using relationships and JOIN queries. SQL is also useful when data rules must be enforced by the database itself, such as preventing posts without titles using NOT NULL and automatically setting default values.
 
+# Links
+
+## Frontend_URL
+
+https://communityconnect-frontend-uldf.onrender.com
+
+## Backend_URL
+
+https://communityconnect-backend-7h7f.onrender.com
+
+## Health_URL
+
+https://communityconnect-backend-7h7f.onrender.com/api/health
