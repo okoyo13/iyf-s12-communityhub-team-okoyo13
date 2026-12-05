@@ -1,9 +1,9 @@
 function About() {
   return (
     <section>
-      <h1>About CommunityHub</h1>
+      <h1>About CommunityConnect</h1>
       <p>
-        CommunityHub is a platform where people connect, share ideas,
+        CommunityConnect is a platform where people connect, share ideas,
         and interact with their community.
       </p>
       <p>

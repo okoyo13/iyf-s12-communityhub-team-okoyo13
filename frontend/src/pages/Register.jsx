@@ -39,7 +39,7 @@ function Register() {
   return (
     <main className="auth-page">
       <h1>Create an Account</h1>
-      <p>Join your CommunityHub community.</p>
+      <p>Join your CommunityConnect community.</p>
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="name">Full Name</label>
