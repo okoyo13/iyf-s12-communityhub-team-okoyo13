@@ -4,7 +4,7 @@ import "../../styles/Sidebar.css";
 function Sidebar() {
   return (
     <aside className="sidebar">
-      <h2 className="sidebar-title">CommunityHub</h2>
+      <h2 className="sidebar-title">COMMUNITYCONNECT</h2>
 
       <nav className="sidebar-nav" aria-label="Sidebar navigation">
         <a href="#home" className="sidebar-link active">
@@ -19,7 +19,7 @@ function Sidebar() {
       <section id="about">
         <h3>About</h3>
         <p>
-          CommunityHub is a place to connect, share ideas, and learn from other
+          CommunityConnect is a place to connect, share ideas, and learn from other
           community members.
         </p>
       </section>
@@ -27,7 +27,7 @@ function Sidebar() {
       <section>
         <h3>Popular Posts</h3>
         <ul>
-          <li>Welcome to CommunityHub</li>
+          <li>Welcome to CommunityConnect</li>
           <li>Learning React Props</li>
           <li>Building Strong Communities</li>
         </ul>

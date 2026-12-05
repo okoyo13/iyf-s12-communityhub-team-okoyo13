@@ -26,14 +26,14 @@ import "./styles/Layout.css";
 const currentUser = {
   name: "Okoyo",
   email: "okoyorodricks@gmail.com",
-  bio: "CommunityHub member sharing ideas and learning with others.",
+  bio: "CommunityConnect member sharing ideas and learning with others.",
 };
 const users = [
   {
     id: 1,
     name: "Wilfred Mutuma",
     email: "wilfredmtm@gmail.com",
-    bio: "CommunityHub member and developer.",
+    bio: "CommunityConnect member and developer.",
   },
   {
     id: 2,
@@ -51,7 +51,7 @@ const users = [
 const initialPosts = [
   {
     id: 1,
-    title: "Welcome to CommunityHub",
+    title: "Welcome to CommunityConnect",
     content: "This is our first community post.",
     author: "Okoyo",
     date: "2026-11-18T08:00:00",
@@ -111,9 +111,9 @@ function App() {
 
   return (
     <Layout>
-      {/* CommunityHub Application */}
+      {/* CommunityConnect Application */}
       <section id="home">
-        <h1>Welcome to CommunityHub</h1>
+        <h1>Welcome to CommunityConnect</h1>
         <p>Connect, share and interact with your community.</p>
 
         <section id="profile">
