@@ -21,7 +21,7 @@ async function request(endpoint, options = {}) {
   const data = await response.json();
 
   if (response.status === 401) {
-    localStorage.removeItem("token");
+    localStorage.removeItem("communityhub_token");
     throw new Error(data.message || "Session expired. Please log in again.");
   }
 
@@ -111,4 +111,5 @@ export const commentsAPI = {
       method: "DELETE",
     }),
 };
+
 
