@@ -4,7 +4,7 @@ import "../../styles/Sidebar.css";
 function Sidebar() {
   return (
     <aside className="sidebar">
-      <h2 className="sidebar-title">CommunityConnect</h2>
+      <h2 className="sidebar-title">COMMUNITYCONNECT</h2>
 
       <nav className="sidebar-nav" aria-label="Sidebar navigation">
         <a href="#home" className="sidebar-link active">
@@ -47,3 +47,4 @@ function Sidebar() {
 }
 
 export default Sidebar;
+
