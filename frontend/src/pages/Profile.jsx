@@ -11,7 +11,7 @@ function Profile() {
   return (
     <section className="profile-page">
       <div className="profile-header">
-        <h1>My CommunityHub Profile</h1>
+        <h1>My CommunityConnect Profile</h1>
         <p>Your community identity and account information.</p>
       </div>
 
@@ -25,7 +25,7 @@ function Profile() {
         <p>{user.email}</p>
 
         <p className="profile-description">
-          CommunityHub member sharing ideas and learning with others.
+          CommunityConnect member sharing ideas and learning with others.
         </p>
       </div>
 

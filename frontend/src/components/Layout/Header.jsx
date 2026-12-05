@@ -1,4 +1,4 @@
-﻿
+
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import Button from "../shared/Button";
@@ -16,7 +16,7 @@ function Header() {
     <header className="header">
       <div className="header-brand">
         <NavLink to="/" className="brand-link">
-          <h1>CommunityHub</h1>
+          <h1>CommunityConnect</h1>
         </NavLink>
         <p>Together We Help. Together We Grow.</p>
       </div>

@@ -25,7 +25,7 @@ function Login() {
   return (
     <main className="auth-page">
       <h1>Welcome Back</h1>
-      <p>Log in to your CommunityHub account.</p>
+      <p>Log in to your CommunityConnect account.</p>
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="email">Email</label>

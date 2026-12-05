@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <footer className="footer">
-      <p>&copy; 2026 CommunityHub. All rights reserved.</p>
+      <p>&copy; 2026 CommunityConnect. All rights reserved.</p>
 
       <nav className="footer-links" aria-label="Footer navigation">
         <a href="/about">About</a>
